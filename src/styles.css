@@ -2,6 +2,12 @@
   box-sizing: border-box;
 }
 
+:root {
+  --border-color: #000;
+  --border-width: 1.25px;
+  --pulse-color: rgba(0, 0, 0, 0.45);
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
@@ -193,29 +199,25 @@ article {
 }
 
 .active {
-  animation: marchingBorder 0.8s linear infinite;
+  animation: marchingBorder 0.7s ease-in-out infinite;
 }
 
 @keyframes marchingBorder {
-  0% {
-    border-style: dashed;
-    border-width: 1.5px;
-    border-color: #000000;
-    box-shadow: 0 0 0 0 rgba(20, 20, 20, 0.7);
-  }
-
-  20% {
-    border-style: dashed;
-    border-width: 1.5px;
-    border-color: #000000;
-    box-shadow: 0 0 18px 4px rgba(0, 0, 0, 0.5);
-  }
-
+  0%,
   100% {
-    border-style: dashed;
-    border-width: 1.5px;
-    border-color: #000000;
-    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.8);
+    border: var(--border-width) dashed var(--border-color);
+    box-shadow:
+      0 0 0 0 rgba(0, 0, 0, 0),
+      0 0 0 0 rgba(0, 0, 0, 0);
+    transform: scale(0.95);
+  }
+
+  50% {
+    border: var(--border-width) dashed var(--border-color);
+    box-shadow:
+      0 0 25px 2px var(--pulse-color),
+      0 0 40px 4px rgba(0, 0, 0, 0.18);
+    transform: scale(1.012);
   }
 }
 

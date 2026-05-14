@@ -1,7 +1,14 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import confetti from "canvas-confetti";
 import ImageBox from "./components/ImageBox";
 import SelectionBox from "./components/SelectionBox";
+import {
+  clickCrispy,
+  clickMouse,
+  clickPerc,
+  clickShutter,
+  clickSoftShutter,
+} from "./assets";
 
 const INITIAL_IMAGES = {
   1: null,
@@ -44,8 +51,35 @@ export default function App() {
     });
   };
 
+  const sounds = [
+    clickCrispy,
+    clickMouse,
+    clickPerc,
+    clickShutter,
+    clickSoftShutter,
+  ];
+  const soundIndex = useRef(0);
+  const audioRefs = useRef(sounds.map((src) => new Audio(src)));
+  const lastIndexRef = useRef(-1);
+
+  const playSound = () => {
+    let randomIndex;
+
+    do {
+      randomIndex = Math.floor(Math.random() * sounds.length);
+    } while (randomIndex === lastIndexRef.current && sounds.length > 1);
+
+    lastIndexRef.current = randomIndex;
+
+    const audio = new Audio(sounds[randomIndex]);
+    audio.currentTime = 0;
+    audio.play().catch((err) => console.log("Audio error:", err));
+  };
+
   const selectWinner = (target, value) => {
     target(value);
+
+    playSound();
 
     if (target === setW) {
       triggerConfetti();

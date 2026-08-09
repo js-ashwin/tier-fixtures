@@ -18,6 +18,7 @@ body {
   position: relative;
   width: 1200px;
   margin: auto;
+  margin-top: 3rem;
 }
 
 .connections {
@@ -145,7 +146,7 @@ article {
   bottom: 19rem;
   left: -6rem;
   .box {
-    background: rgb(239, 255, 247);
+     background: rgb(151, 255, 203);
   }
 }
 
